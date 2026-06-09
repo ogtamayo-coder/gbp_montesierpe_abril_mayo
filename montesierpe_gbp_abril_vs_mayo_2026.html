@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Montesierpe Casa Hacienda · Desempeño Digital · Abril–Mayo 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --rojo: #6B1A1A;
+    --rojo-suave: #6C180E;
+    --ladrillo: #C4784A;
+    --oro: #9A7C50;
+    --cal: #F0ECE0;
+    --noche: #1E1408;
+    --texto: #2C2218;
+    --texto-muted: #7A6A58;
+    --texto-hint: #B0A090;
+    --bg: #FAF8F4;
+    --bg-card: #FFFFFF;
+    --bg-surface: #F5F1E8;
+    --border: rgba(106,58,20,0.12);
+    --border-med: rgba(106,58,20,0.22);
+    --radius-md: 8px;
+    --radius-lg: 14px;
+    --radius-xl: 20px;
+  }
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background: var(--bg);
+    color: var(--texto);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    background: var(--rojo);
+    padding: 3.5rem 3rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--oro), var(--ladrillo), var(--oro));
+  }
+  .cover-eyebrow {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: rgba(240,236,224,0.6);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .cover-title {
+    font-family: 'Cinzel', serif;
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--cal);
+    line-height: 1.25;
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.02em;
+  }
+  .cover-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(240,236,224,0.65);
+    margin-bottom: 2rem;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .cover-meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .cover-meta-label {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: rgba(240,236,224,0.45);
+    text-transform: uppercase;
+  }
+  .cover-meta-val {
+    font-size: 13px;
+    color: rgba(240,236,224,0.85);
+    font-weight: 500;
+  }
+
+  /* ── BODY ── */
+  .body-wrap {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--oro);
+    text-transform: uppercase;
+    margin: 0 0 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  /* ── INTRO ── */
+  .intro-block {
+    background: var(--bg-surface);
+    border-left: 3px solid var(--oro);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2.5rem;
+  }
+  .intro-block p {
+    font-size: 13px;
+    color: var(--texto-muted);
+    line-height: 1.7;
+  }
+  .intro-block strong {
+    color: var(--rojo);
+    font-weight: 600;
+  }
+
+  /* ── KPI GRID ── */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem 1rem;
+    position: relative;
+  }
+  .kpi-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--rojo);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    opacity: 0.6;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    color: var(--texto-muted);
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .kpi-val {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--noche);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .kpi-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 3px 9px;
+    border-radius: 20px;
+  }
+  .kpi-badge.green { background: #EAF3DE; color: #3B6D11; }
+  .kpi-badge.blue  { background: #E6F1FB; color: #185FA5; }
+
+  /* ── SEPARADOR ENTRE SECCIONES ── */
+  .section-gap { margin-bottom: 2.5rem; }
+
+  /* ── BARRAS COMPARATIVAS ── */
+  .compare-rows { margin-bottom: 2.5rem; }
+  .compare-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .compare-label {
+    font-size: 11.5px;
+    color: var(--texto-muted);
+    width: 160px;
+    flex-shrink: 0;
+    line-height: 1.3;
+  }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+  .bar-row { display: flex; align-items: center; gap: 8px; }
+  .bar-month { font-size: 10px; color: var(--texto-hint); width: 32px; flex-shrink: 0; }
+  .bar-bg {
+    flex: 1;
+    height: 11px;
+    border-radius: 20px;
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 20px; }
+  .bar-fill.abril { background: var(--ladrillo); opacity: 0.65; }
+  .bar-fill.mayo  { background: var(--rojo); }
+  .bar-num { font-size: 12px; font-weight: 600; min-width: 30px; text-align: right; color: var(--noche); }
+
+  /* ── CONVERSIÓN ── */
+  .conversion-block {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .conv-card {
+    flex: 1;
+    min-width: 170px;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .conv-month {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--oro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .conv-pct { font-size: 38px; font-weight: 600; line-height: 1; margin-bottom: 6px; }
+  .conv-pct.abril { color: var(--ladrillo); }
+  .conv-pct.mayo  { color: var(--rojo); }
+  .conv-sub { font-size: 11px; color: var(--texto-muted); line-height: 1.4; }
+  .conv-arrow {
+    font-size: 28px;
+    color: var(--oro);
+    flex-shrink: 0;
+    padding: 0 4px;
+  }
+  .conv-note {
+    width: 100%;
+    background: var(--bg-surface);
+    border-radius: var(--radius-md);
+    padding: 0.75rem 1rem;
+    font-size: 11.5px;
+    color: var(--texto-muted);
+    line-height: 1.6;
+  }
+  .conv-note strong { color: var(--rojo); }
+
+  /* ── PICOS DE ACTIVIDAD ── */
+  .peaks-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 0.75rem;
+  }
+  .peak-chip {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 90px;
+  }
+  .peak-date { font-size: 10px; color: var(--texto-hint); margin-bottom: 4px; }
+  .peak-count { font-size: 22px; font-weight: 600; color: var(--rojo); line-height: 1; }
+  .peak-unit { font-size: 10px; color: var(--texto-hint); margin-top: 3px; }
+  .peaks-note { font-size: 11px; color: var(--texto-hint); font-style: italic; margin-bottom: 2.5rem; }
+
+  /* ── DESCUBRIMIENTO ── */
+  .discovery-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+  }
+  .discovery-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+  }
+  .discovery-title {
+    font-family: 'Cinzel', serif;
+    font-size: 10px;
+    color: var(--oro);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .discovery-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+  .discovery-source { font-size: 11px; color: var(--texto-muted); width: 120px; flex-shrink: 0; }
+  .discovery-bar-bg {
+    flex: 1; height: 8px;
+    border-radius: 20px;
+    background: var(--bg-surface);
+    overflow: hidden;
+  }
+  .discovery-bar-fill { height: 100%; border-radius: 20px; }
+  .discovery-pct { font-size: 11px; font-weight: 600; min-width: 32px; text-align: right; color: var(--noche); }
+  .discovery-footer {
+    font-size: 10.5px; color: var(--texto-hint); font-style: italic; margin-top: 10px;
+    padding-top: 8px; border-top: 0.5px solid var(--border);
+  }
+
+  /* ── BÚSQUEDAS ── */
+  .search-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 2.5rem;
+  }
+  .search-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 1.1rem 1.25rem;
+  }
+  .search-month {
+    font-family: 'Cinzel', serif;
+    font-size: 10px; color: var(--oro);
+    letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .search-tag {
+    display: inline-block;
+    background: var(--bg-surface);
+    border: 0.5px solid var(--border-med);
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: var(--texto-muted);
+    margin: 0 4px 6px 0;
+  }
+  .search-tag.highlight {
+    background: rgba(107,26,26,0.08);
+    border-color: rgba(107,26,26,0.2);
+    color: var(--rojo);
+    font-weight: 500;
+  }
+
+  /* ── INSIGHTS ── */
+  .insight-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 2.5rem;
+  }
+  .insight-card {
+    border-left: 3px solid var(--rojo);
+    padding: 0.9rem 1.1rem;
+    background: var(--bg-card);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    border-top: 0.5px solid var(--border);
+    border-right: 0.5px solid var(--border);
+    border-bottom: 0.5px solid var(--border);
+  }
+  .insight-icon {
+    font-size: 16px;
+    color: var(--oro);
+    margin-bottom: 8px;
+  }
+  .insight-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--rojo);
+    margin-bottom: 5px;
+    line-height: 1.3;
+  }
+  .insight-body {
+    font-size: 11.5px;
+    color: var(--texto-muted);
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    border-top: 0.5px solid var(--border-med);
+    padding-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .footer-logo {
+    font-family: 'Cinzel', serif;
+    font-size: 11px;
+    color: var(--rojo);
+    letter-spacing: 0.08em;
+  }
+  .footer-logo span {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    color: var(--texto-hint);
+    letter-spacing: 0.04em;
+    margin-top: 3px;
+    font-style: normal;
+  }
+  .footer-note {
+    font-size: 10px;
+    color: var(--texto-hint);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .cover { padding: 2.5rem 1.5rem 2rem; }
+    .cover-title { font-size: 22px; }
+    .body-wrap { padding: 2rem 1.25rem 3rem; }
+    .discovery-grid, .search-grid { grid-template-columns: 1fr; }
+    .compare-label { width: 110px; }
+    .conv-arrow { display: none; }
+    .footer { flex-direction: column; align-items: flex-start; }
+    .footer-note { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <p class="cover-eyebrow">Informe de desempeño digital</p>
+  <h1 class="cover-title">Montesierpe Casa Hacienda</h1>
+  <p class="cover-subtitle">Google Business Profile · Comparativo Abril vs. Mayo 2026</p>
+  <div class="cover-meta">
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Periodo</span>
+      <span class="cover-meta-val">Abril – Mayo 2026</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Plataforma</span>
+      <span class="cover-meta-val">Google Business Profile</span>
+    </div>
+    <div class="cover-meta-item">
+      <span class="cover-meta-label">Elaborado por</span>
+      <span class="cover-meta-val">Hineni Agency</span>
+    </div>
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="body-wrap">
+
+  <!-- INTRO -->
+  <div class="intro-block">
+    <p>Durante mayo de 2026, Montesierpe Casa Hacienda registró su <strong>mejor desempeño digital del año</strong> en Google. Más personas encontraron el perfil, más personas actuaron sobre lo que vieron, y por primera vez se generaron llamadas telefónicas directas — una señal clara de que el interés por visitar está creciendo.</p>
+  </div>
+
+  <!-- KPIs -->
+  <p class="section-label">Resultados de mayo 2026</p>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <p class="kpi-label">Personas que vieron el perfil</p>
+      <p class="kpi-val">258</p>
+      <span class="kpi-badge green">+64% vs. abril</span>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">Acciones realizadas</p>
+      <p class="kpi-val">103</p>
+      <span class="kpi-badge green">+72% vs. abril</span>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">Personas pidiendo cómo llegar</p>
+      <p class="kpi-val">95</p>
+      <span class="kpi-badge green">+58% vs. abril</span>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">Llamadas desde el perfil</p>
+      <p class="kpi-val">8</p>
+      <span class="kpi-badge blue">Canal nuevo</span>
+    </div>
+    <div class="kpi-card">
+      <p class="kpi-label">Apariciones en búsquedas</p>
+      <p class="kpi-val">37</p>
+      <span class="kpi-badge green">+9% vs. abril</span>
+    </div>
+  </div>
+
+  <!-- COMPARATIVA -->
+  <p class="section-label">Crecimiento mes a mes</p>
+  <div class="compare-rows">
+    <div class="compare-row">
+      <span class="compare-label">Personas que vieron el perfil</span>
+      <div class="bar-wrap">
+        <div class="bar-row">
+          <span class="bar-month">Abr</span>
+          <div class="bar-bg"><div class="bar-fill abril" style="width:61%"></div></div>
+          <span class="bar-num">157</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-month">May</span>
+          <div class="bar-bg"><div class="bar-fill mayo" style="width:100%"></div></div>
+          <span class="bar-num">258</span>
+        </div>
+      </div>
+    </div>
+    <div class="compare-row">
+      <span class="compare-label">Acciones realizadas</span>
+      <div class="bar-wrap">
+        <div class="bar-row">
+          <span class="bar-month">Abr</span>
+          <div class="bar-bg"><div class="bar-fill abril" style="width:58%"></div></div>
+          <span class="bar-num">60</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-month">May</span>
+          <div class="bar-bg"><div class="bar-fill mayo" style="width:100%"></div></div>
+          <span class="bar-num">103</span>
+        </div>
+      </div>
+    </div>
+    <div class="compare-row">
+      <span class="compare-label">Personas pidiendo cómo llegar</span>
+      <div class="bar-wrap">
+        <div class="bar-row">
+          <span class="bar-month">Abr</span>
+          <div class="bar-bg"><div class="bar-fill abril" style="width:63%"></div></div>
+          <span class="bar-num">60</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-month">May</span>
+          <div class="bar-bg"><div class="bar-fill mayo" style="width:100%"></div></div>
+          <span class="bar-num">95</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONVERSIÓN -->
+  <p class="section-label">¿De cada 100 personas que nos vieron, cuántas actuaron?</p>
+  <div class="conversion-block">
+    <div class="conv-card">
+      <p class="conv-month">Abril</p>
+      <p class="conv-pct abril">38%</p>
+      <p class="conv-sub">actuaron sobre<br>lo que encontraron</p>
+    </div>
+    <div class="conv-arrow">→</div>
+    <div class="conv-card">
+      <p class="conv-month">Mayo</p>
+      <p class="conv-pct mayo">40%</p>
+      <p class="conv-sub">actuaron sobre<br>lo que encontraron</p>
+    </div>
+    <div class="conv-note">
+      <strong>Lo que esto significa:</strong> no solo más personas vieron el perfil — también una mayor proporción se interesó en visitar. El perfil es cada vez más efectivo para convertir descubrimiento en intención real.
+    </div>
+  </div>
+
+  <!-- PICOS -->
+  <p class="section-label">Días con mayor intención de visita · Mayo 2026</p>
+  <div class="peaks-row">
+    <div class="peak-chip">
+      <span class="peak-date">2 de mayo</span>
+      <span class="peak-count">16</span>
+      <span class="peak-unit">rutas pedidas</span>
+    </div>
+    <div class="peak-chip">
+      <span class="peak-date">4 de mayo</span>
+      <span class="peak-count">13</span>
+      <span class="peak-unit">rutas pedidas</span>
+    </div>
+    <div class="peak-chip">
+      <span class="peak-date">23 de mayo</span>
+      <span class="peak-count">10</span>
+      <span class="peak-unit">rutas pedidas</span>
+    </div>
+    <div class="peak-chip">
+      <span class="peak-date">31 de mayo</span>
+      <span class="peak-count">9</span>
+      <span class="peak-unit">rutas pedidas</span>
+    </div>
+  </div>
+  <p class="peaks-note">Los picos de actividad coinciden con fines de semana y días festivos — el perfil de visita está perfectamente alineado con el modelo operativo de Montesierpe.</p>
+
+  <!-- DESCUBRIMIENTO -->
+  <p class="section-label">¿Cómo nos encontró la gente?</p>
+  <div class="discovery-grid">
+    <div class="discovery-card">
+      <p class="discovery-title">Abril 2026</p>
+      <div class="discovery-row">
+        <span class="discovery-source">Maps en celular</span>
+        <div class="discovery-bar-bg"><div class="discovery-bar-fill" style="width:54%; background:var(--ladrillo); opacity:0.7;"></div></div>
+        <span class="discovery-pct">54%</span>
+      </div>
+      <div class="discovery-row">
+        <span class="discovery-source">Google en computadora</span>
+        <div class="discovery-bar-bg"><div class="discovery-bar-fill" style="width:23%; background:var(--ladrillo); opacity:0.5;"></div></div>
+        <span class="discovery-pct">23%</span>
+      </div>
+      <div class="discovery-row">
+        <span class="discovery-source">Maps en computadora</span>
+        <div class="discovery-bar-bg"><div class="discovery-bar-fill" style="width:17%; background:var(--ladrillo); opacity:0.4;"></div></div>
+        <span class="discovery-pct">17%</span>
+      </div>
+      <div class="discovery-row">
+        <span class="discovery-source">Google en celular</span>
+        <div class="discovery-bar-bg"><div class="discovery-bar-fill" style="width:7%; background:var(--ladrillo); opacity:0.3;"></div></div>
+        <span class="discovery-pct">7%</span>
+      </div>
+      <p class="discovery-footer">Google Maps representó el <strong>71%</strong> del descubrimiento total.</p>
+    </div>
+    <div class="discovery-card">
+      <p class="discovery-title">Mayo 2026</p>
+      <div class="discovery-row">
+        <span class="discovery-source">Maps en celular</span>
+        <div class="discovery-bar-bg"><div class="discovery-bar-fill" style="width:66%; background:var(--rojo);"></div></div>
+        <span class="discovery-pct">66%</span>
+      </div>
+      <div class="discovery-row">
+        <span class="discovery-source">Google en computadora</span>
+        <div class="discovery-bar-bg"><div class="discovery-bar-fill" style="width:13%; background:var(--rojo); opacity:0.65;"></div></div>
+        <span class="discovery-pct">13%</span>
+      </div>
+      <div class="discovery-row">
+        <span class="discovery-source">Maps en computadora</span>
+        <div class="discovery-bar-bg"><div class="discovery-bar-fill" style="width:12%; background:var(--rojo); opacity:0.55;"></div></div>
+        <span class="discovery-pct">12%</span>
+      </div>
+      <div class="discovery-row">
+        <span class="discovery-source">Google en celular</span>
+        <div class="discovery-bar-bg"><div class="discovery-bar-fill" style="width:9%; background:var(--rojo); opacity:0.4;"></div></div>
+        <span class="discovery-pct">9%</span>
+      </div>
+      <p class="discovery-footer">Google Maps representó el <strong>78%</strong> del descubrimiento total.</p>
+    </div>
+  </div>
+
+  <!-- BÚSQUEDAS -->
+  <p class="section-label">¿Qué palabras usó la gente para encontrarnos?</p>
+  <div class="search-grid">
+    <div class="search-card">
+      <p class="search-month">Abril 2026</p>
+      <span class="search-tag">Attractions</span>
+      <span class="search-tag">Hacienda Montesierpe</span>
+      <span class="search-tag">Casa Hacienda Montesierpe</span>
+      <span class="search-tag">Sitios turísticos en Humay</span>
+    </div>
+    <div class="search-card">
+      <p class="search-month">Mayo 2026</p>
+      <span class="search-tag highlight">Montesierpe Casa Hacienda</span>
+      <span class="search-tag highlight">Casa Hacienda Montesierpe</span>
+      <span class="search-tag highlight">Hacienda Monte Sierpe</span>
+      <span class="search-tag">Attractions</span>
+    </div>
+  </div>
+  <div class="intro-block" style="margin-bottom:2.5rem;">
+    <p>En mayo, la mayoría de personas buscó directamente por el nombre <strong>Montesierpe</strong>. Esto indica que la marca está ganando reconocimiento. El siguiente paso es también ser encontrados por personas que todavía no nos conocen, a través de términos como "almuerzo campestre cerca de Lima" o "turismo en Pisco".</p>
+  </div>
+
+  <!-- INSIGHTS -->
+  <p class="section-label">Lo que estos resultados significan para el negocio</p>
+  <div class="insight-grid">
+    <div class="insight-card">
+      <p class="insight-title">Más personas nos descubren</p>
+      <p class="insight-body">El perfil llegó a 101 personas adicionales en mayo. El boca a boca digital está generando alcance de manera orgánica.</p>
+    </div>
+    <div class="insight-card">
+      <p class="insight-title">Mayor intención de visita</p>
+      <p class="insight-body">95 personas buscaron cómo llegar. Cada solicitud de ruta representa una visita potencial al establecimiento.</p>
+    </div>
+    <div class="insight-card">
+      <p class="insight-title">Nuevo canal de contacto directo</p>
+      <p class="insight-body">Las 8 llamadas registradas son el primer indicador de usuarios en etapa de decisión activa, no solo de exploración.</p>
+    </div>
+    <div class="insight-card">
+      <p class="insight-title">La marca se está posicionando</p>
+      <p class="insight-body">Las búsquedas por nombre propio dominaron mayo. Las personas ya buscan "Montesierpe" directamente.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-logo">
+      Montesierpe Casa Hacienda
+      <span>Km. 33, Vía Los Libertadores, Peru · montesierpe.com</span>
+    </div>
+    <div class="footer-note">
+      Análisis elaborado por Hineni Agency<br>
+      Google Business Profile · Abril–Mayo 2026
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
